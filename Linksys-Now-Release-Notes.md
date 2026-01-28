@@ -1,6 +1,5 @@
-# Linksys Now release notes 
 
-## 1.2.8
+## 1.2.8 - 2026/01/23
 
 [#700469](http://fw-qa-internal.lswf.net/private-gui-olympus/469/linksysnow.tgz)
 

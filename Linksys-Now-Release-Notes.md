@@ -1,6 +1,11 @@
 
 ## 1.2.8 
 
+### 2026/01/28
+[#700476](http://fw-qa-internal.lswf.net/private-gui-olympus/476/linksysnow.tgz)
+
+[#567](https://github.com/linksys/PrivacyGUI/issues/567)- Add supports select Speed Test server function
+
 ### 2026/01/23
 [#700469](http://fw-qa-internal.lswf.net/private-gui-olympus/469/linksysnow.tgz)
 

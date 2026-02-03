@@ -1,7 +1,7 @@
 
 ## 1.2.8 
 
-### 2026/01/28
+### 2026/02/03
 [#700478](http://fw-qa-internal.lswf.net/private-gui-olympus/478/linksysnow.tgz)
 
 [#602](https://github.com/linksys/PrivacyGUI/issues/602)- Implement PWA "Add to Home Screen" & Standalone Experience

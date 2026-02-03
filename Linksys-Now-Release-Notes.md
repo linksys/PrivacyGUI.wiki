@@ -2,6 +2,11 @@
 ## 1.2.8 
 
 ### 2026/01/28
+[#700478](http://fw-qa-internal.lswf.net/private-gui-olympus/478/linksysnow.tgz)
+
+[#602](https://github.com/linksys/PrivacyGUI/issues/602)- Implement PWA "Add to Home Screen" & Standalone Experience
+
+### 2026/01/28
 [#700476](http://fw-qa-internal.lswf.net/private-gui-olympus/476/linksysnow.tgz)
 
 [#567](https://github.com/linksys/PrivacyGUI/issues/567)- Add supports select Speed Test server function

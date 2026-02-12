@@ -1,6 +1,11 @@
 
 ## 1.2.8 
 
+### 2026/02/12
+[#700482](http://fw-qa-internal.lswf.net/private-gui-olympus/482/linksysnow.tgz)
+
+[#625](https://github.com/linksys/PrivacyGUI/issues/625)- [1.2.x] Add specific error message for input invalid characters on hostname
+
 ### 2026/02/03
 [#700478](http://fw-qa-internal.lswf.net/private-gui-olympus/478/linksysnow.tgz)
 

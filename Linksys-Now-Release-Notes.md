@@ -5,6 +5,14 @@
 
 [Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
 
+[#710](https://github.com/linksys/PrivacyGUI/issues/710) - Update Japanese translations for improved accuracy and consistency
+
+[#711](https://github.com/linksys/PrivacyGUI/issues/711) - Correct GHZ to GHz casing in WiFi channel labels
+
+[#712](https://github.com/linksys/PrivacyGUI/issues/712) - Add scrollbar to topology view and fix horizontal overflow
+
+[#713](https://github.com/linksys/PrivacyGUI/issues/713) - Fetch speed test servers on-demand instead of polling
+
 ## 1.2.8 
 
 ### 2026/02/12

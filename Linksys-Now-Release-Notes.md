@@ -1,5 +1,12 @@
 ## 1.2.9
 
+### 2026/03/26
+[#700487](http://fw-qa-internal.lswf.net/private-gui-olympus/487/linksysnow.tgz)
+
+[#712](https://github.com/linksys/PrivacyGUI/issues/712) - Make topology scrollbar thumb draggable on desktop/web
+
+[#710](https://github.com/linksys/PrivacyGUI/issues/710) - Update Japanese translations for improved accuracy and naturalness
+
 ### 2026/03/20
 [#700486](http://fw-qa-internal.lswf.net/private-gui-olympus/486/linksysnow.tgz)
 

@@ -2,7 +2,10 @@
 
 ### 2026/04/08
 
-[Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
+[Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?
+visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
+
+[#700495](http://fw-qa-internal.lswf.net/private-gui-olympus/495/linksysnow.tgz)
 
 [#761](https://github.com/linksys/PrivacyGUI/issues/761) - feat: [Toob] Update Toob router logo to new branding
 

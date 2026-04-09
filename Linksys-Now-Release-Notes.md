@@ -4,21 +4,21 @@
 
 [Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
 
-[#700495](http://fw-qa-internal.lswf.net/private-gui-olympus/495/linksysnow.tgz)
+[Build Number 700495](http://fw-qa-internal.lswf.net/private-gui-olympus/495/linksysnow.tgz)
 
 [#761](https://github.com/linksys/PrivacyGUI/issues/761) - feat: [Toob] Update Toob router logo to new branding
 
 ## 1.2.9
 
 ### 2026/03/26
-[#700487](http://fw-qa-internal.lswf.net/private-gui-olympus/487/linksysnow.tgz)
+[Build Number 700487](http://fw-qa-internal.lswf.net/private-gui-olympus/487/linksysnow.tgz)
 
 [#712](https://github.com/linksys/PrivacyGUI/issues/712) - Make topology scrollbar thumb draggable on desktop/web
 
 [#710](https://github.com/linksys/PrivacyGUI/issues/710) - Update Japanese translations for improved accuracy and naturalness
 
 ### 2026/03/20
-[#700486](http://fw-qa-internal.lswf.net/private-gui-olympus/486/linksysnow.tgz)
+[Build Number 700486](http://fw-qa-internal.lswf.net/private-gui-olympus/486/linksysnow.tgz)
 
 [Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
 
@@ -33,22 +33,22 @@
 ## 1.2.8 
 
 ### 2026/02/12
-[#700482](http://fw-qa-internal.lswf.net/private-gui-olympus/482/linksysnow.tgz)
+[Build Number 700482](http://fw-qa-internal.lswf.net/private-gui-olympus/482/linksysnow.tgz)
 
 [#625](https://github.com/linksys/PrivacyGUI/issues/625)- [1.2.x] Add specific error message for input invalid characters on hostname
 
 ### 2026/02/03
-[#700478](http://fw-qa-internal.lswf.net/private-gui-olympus/478/linksysnow.tgz)
+[Build Number 700478](http://fw-qa-internal.lswf.net/private-gui-olympus/478/linksysnow.tgz)
 
 [#602](https://github.com/linksys/PrivacyGUI/issues/602)- Implement PWA "Add to Home Screen" & Standalone Experience
 
 ### 2026/01/28
-[#700476](http://fw-qa-internal.lswf.net/private-gui-olympus/476/linksysnow.tgz)
+[Build Number 700476](http://fw-qa-internal.lswf.net/private-gui-olympus/476/linksysnow.tgz)
 
 [#567](https://github.com/linksys/PrivacyGUI/issues/567)- Add supports select Speed Test server function
 
 ### 2026/01/23
-[#700469](http://fw-qa-internal.lswf.net/private-gui-olympus/469/linksysnow.tgz)
+[Build Number 700469](http://fw-qa-internal.lswf.net/private-gui-olympus/469/linksysnow.tgz)
 
 [#605](https://github.com/linksys/PrivacyGUI/issues/605) - Fixes speed test unit transform calculation
 

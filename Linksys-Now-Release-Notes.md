@@ -1,5 +1,13 @@
 ## 1.2.10
 
+### 2026/04/15
+
+[Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)
+
+[Build Number 700498](http://fw-qa-internal.lswf.net/private-gui-olympus/498/linksysnow.tgz)
+
+Updated tb text logo
+
 ### 2026/04/08
 
 [Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2?visibleFields=[%22Title%22%2C%22Assignees%22%2C%22Status%22%2C%22Milestone%22%2C%22Labels%22%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22]&groupedBy[columnId]=Milestone)

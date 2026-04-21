@@ -6,7 +6,7 @@
 
 [Build Number 700498](http://fw-qa-internal.lswf.net/private-gui-olympus/498/linksysnow.tgz)
 
-Updated tb text logo
+[#817](https://github.com/linksys/PrivacyGUI/issues/817) - fix: brand text logo displays incorrectly on HTML web renderer
 
 ### 2026/04/08
 

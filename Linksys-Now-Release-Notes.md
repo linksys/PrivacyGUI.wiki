@@ -1,3 +1,13 @@
+## 1.2.11
+
+### 2026/04/29
+
+[Issues Tracking](https://github.com/orgs/linksys/projects/39/views/2)
+
+[Build Number 700499](http://fw-qa-internal.lswf.net/private-gui-olympus/499/linksysnow.tgz)
+
+[#747](https://github.com/linksys/PrivacyGUI/issues/747) - feat: unify PnP and AutoParent first-time login into single PnP flow
+
 ## 1.2.10
 
 ### 2026/04/15

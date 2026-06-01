@@ -1,3 +1,21 @@
+## 1.2.13
+
+### 2026/06/01
+
+[Build Number 700513](http://fw-qa-internal.lswf.net/private-gui-olympus/513/linksysnow.tgz)
+
+[#908](https://github.com/linksys/PrivacyGUI/issues/908) - fix: extend UI idle timeout from 5 to 15 minutes
+
+## 1.2.12
+
+### 2026/05/19
+
+[Build Number 700507](http://fw-qa-internal.lswf.net/private-gui-olympus/507/linksysnow.tgz)
+
+[#883](https://github.com/linksys/PrivacyGUI/issues/883) - feat: show YourNetworkStep for AutoParent devices in PnP flow
+
+[#866](https://github.com/linksys/PrivacyGUI/issues/866) - fix: replace "私隱" with "隱私" in zh_TW localization
+
 ## 1.2.11
 
 ### 2026/04/29

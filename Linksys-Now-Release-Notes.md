@@ -1,3 +1,15 @@
+## 1.2.14
+
+### 2026/06/16
+
+[Build Number 700521](http://fw-qa-internal.lswf.net/private-gui-olympus/521/linksysnow.tgz)
+
+[#935](https://github.com/linksys/PrivacyGUI/issues/935) - feat: support split SSID per band in PnP setup
+
+[#933](https://github.com/linksys/PrivacyGUI/issues/933) - fix: replace parentheses with dash in language display names for RTL compatibility
+
+[#927](https://github.com/linksys/PrivacyGUI/issues/927) - fix: extract inline scripts to external JS for CSP compliance
+
 ## 1.2.13
 
 ### 2026/06/01

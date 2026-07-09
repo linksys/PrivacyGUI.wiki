@@ -1,3 +1,25 @@
+## 1.3.0
+
+### 2026/07/09
+
+[Build Number 700533](http://fw-qa-internal.lswf.net/private-gui-olympus/533/linksysnow.tgz)
+
+[#947](https://github.com/linksys/PrivacyGUI/issues/947) - feat: Support Remote Assistance - Local side
+
+[#949](https://github.com/linksys/PrivacyGUI/issues/949) - feat: Support Remote Assistance - Cloud (CA) side
+
+[#985](https://github.com/linksys/PrivacyGUI/issues/985) - feat: Add Web Interface Guide link to FAQ page
+
+[#980](https://github.com/linksys/PrivacyGUI/issues/980) - feat: Add Auto Master status check in PnP flow to prevent race condition
+
+[#1004](https://github.com/linksys/PrivacyGUI/issues/1004) - fix: DFS confirmation dialog shows incorrectly when saving other advanced WiFi settings
+
+[#1006](https://github.com/linksys/PrivacyGUI/issues/1006) - fix: PnP saveChanges timing incorrect for AutoParent scenario
+
+[#1018](https://github.com/linksys/PrivacyGUI/issues/1018) - fix: Add loading indicator and retry for SmartConnect not ready in Add Nodes
+
+[#1095](https://github.com/linksys/PrivacyGUI/issues/1095) - fix: CPU utilization displays unnecessary decimal places (0.00%)
+
 ## 1.2.14 (1.2.13.700521)
 
 ### 2026/06/16

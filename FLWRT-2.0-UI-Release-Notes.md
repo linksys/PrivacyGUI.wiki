@@ -1,5 +1,6 @@
 Release notes for **Linksys Now on FL-WRT 2.0** — the USP / TR-181 line of the web UI, versioned
-`2.x`.
+`2.x`. Every build on this page requires FL-WRT 2.0 firmware; **none of them run on a 1.5-line
+image.** Each version lists the specific paths it depends on, and which of those degrade gracefully.
 
 > **This is not the 1.x page.** Notes for the 1.x UI, which runs on the 1.5-line firmware, are at
 > [Linksys Now Release Notes](Linksys-Now-Release-Notes). The two lines are different apps against
@@ -11,8 +12,8 @@ Notes start at **2.7.1**. For 2.0.0 – 2.7.0 the notes live in each version's r
 
 ## Versions
 
-Newest first. **Firmware** is what the build requires, not what it prefers — see each version's own
-notice for which parts are hard requirements.
+Newest first. **Firmware** is the minimum the build runs on — each version's *What this version
+requires from the firmware* table says which individual parts are hard and which degrade.
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
@@ -78,21 +79,20 @@ test report, firmware-support list and USP definition changes
 > lighttpd config tolerant of both was measured to be impossible, so this is a build-side choice: if
 > you are unsure what the image serves, take 651.
 
-> ### ⚠️ Firmware compatibility: FL-WRT 2.0 only
->
-> **This build runs on FL-WRT 2.0 firmware (`2.0.1.x`) only. Do not ship it to a 1.5-line image.**
-> Three changes altered what the app *requires* from the data model, not merely what it prefers:
->
-> | Feature | Requires | If the firmware does not serve it |
-> |---|---|---|
-> | Firmware auto-update | `Device.X_LINKSYS_Sysevent.fwup_*`, `Device.X_LINKSYS_UCI.linksys.fwup.*` | **Hard.** The OTA flow, progress UI, auto-update toggle, dashboard banner and PnP first-connection update have no data source. |
-> | Mesh / topology | `Device.WiFi.DataElements.*` (post-`usp_framework#57` shape) | **Hard.** Wrong shape on an image carrying the TR-181 2.20 replacements instead. |
-> | Remote Assistance | `Device.LocalAgent.EndpointID` | **Hard.** Replaces a `Hosts.Host` leaf FL-WRT 2.0 removed. |
-> | MTU Auto/Manual | `…X_LINKSYS_MTUMode` | Graceful — the toggle hides itself. |
-> | Remote Assistance MAC | `Device.DeviceInfo.X_LINKSYS_BaseMACAddress` | Graceful — RA reports itself unavailable. |
->
-> "Hard" and "Graceful" are read off the generated models: an `optional` leaf is absent-tolerant, a
-> required one makes the whole read fail. Verified on M60TB-EU `2.0.1.x`.
+### What this version requires from the firmware
+
+Three changes altered what the app *requires* from the data model, not merely what it prefers:
+
+| Feature | Requires | If the firmware does not serve it |
+|---|---|---|
+| Firmware auto-update | `Device.X_LINKSYS_Sysevent.fwup_*`, `Device.X_LINKSYS_UCI.linksys.fwup.*` | **Hard.** The OTA flow, progress UI, auto-update toggle, dashboard banner and PnP first-connection update have no data source. |
+| Mesh / topology | `Device.WiFi.DataElements.*` (post-`usp_framework#57` shape) | **Hard.** Wrong shape on an image carrying the TR-181 2.20 replacements instead. |
+| Remote Assistance | `Device.LocalAgent.EndpointID` | **Hard.** Replaces a `Hosts.Host` leaf FL-WRT 2.0 removed. |
+| MTU Auto/Manual | `…X_LINKSYS_MTUMode` | Graceful — the toggle hides itself. |
+| Remote Assistance MAC | `Device.DeviceInfo.X_LINKSYS_BaseMACAddress` | Graceful — RA reports itself unavailable. |
+
+"Hard" and "Graceful" are read off the generated models: an `optional` leaf is absent-tolerant, a
+required one makes the whole read fail. Verified on M60TB-EU `2.0.1.x`.
 
 <details>
 <summary><b>All 41 issues in this release</b> — features, enhancements, fixes, internals</summary>

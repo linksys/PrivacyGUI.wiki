@@ -1,3 +1,8 @@
+> **This page covers the 1.x UI only** (the 1.5-line firmware). For the 2.x USP UI on FL-WRT 2.0, see
+> [FL-WRT 2.0 UI Release Notes](FLWRT-2.0-UI-Release-Notes).
+
+---
+
 ## 1.3.0
 
 ### 2026/07/09

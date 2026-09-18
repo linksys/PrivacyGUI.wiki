@@ -19,6 +19,24 @@
 
 [#1560](https://github.com/linksys/PrivacyGUI/issues/1560) - fix: stale state.pin blocks createPin, leaving a new session with no PIN shown
 
+## 1.3.1
+
+### 2026/09/11
+
+Build number not recorded.
+
+[#1180](https://github.com/linksys/PrivacyGUI/issues/1180) - fix: PnP PPPoE runs twice - detect Auto Master at WAN-up in ISP save flow
+
+[#1417](https://github.com/linksys/PrivacyGUI/issues/1417) - fix: idle-logout timer ignores keyboard and scroll activity in the web GUI
+
+[#1326](https://github.com/linksys/PrivacyGUI/issues/1326) - fix: Remote Assistance uses the previous device's Linksys token
+
+[#1358](https://github.com/linksys/PrivacyGUI/issues/1358) - fix: remove the broken Noto fallback font mirrors from web/assets (removal only; the offline fallback-font path remains open)
+
+[#1418](https://github.com/linksys/PrivacyGUI/issues/1418) - fix: a transient getDeviceMode failure in startPolling() stopped polling permanently
+
+[#1419](https://github.com/linksys/PrivacyGUI/issues/1419) - fix: surface the router-unreachable state on polling failure
+
 ## 1.3.0
 
 ### 2026/07/09

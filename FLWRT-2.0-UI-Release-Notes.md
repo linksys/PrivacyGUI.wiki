@@ -17,7 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
-| **[2.7.1](#v2.7.1)** | 2026/09/18 | [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
+| **[2.7.1](#v2.7.1)** | 2026/09/18 | [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
 
 <!-- ===========================================================================
      HOW TO ADD A VERSION — the page only stays readable if you do both steps.
@@ -42,7 +42,7 @@ requires from the firmware* table says which individual parts are hard and which
      2. WRAP THE PREVIOUS VERSION'S SECTION IN <details>, like this:
 
             <details>
-            <summary><b>2.7.1</b> — 2026/09/18 · builds 651 · 652</summary>
+            <summary><b>2.7.1</b> — 2026/09/18 · builds 561 · 562</summary>
 
             ...the whole section, unchanged...
 
@@ -66,18 +66,18 @@ requires from the firmware* table says which individual parts are hard and which
 
 ### 2026/09/18
 
-**Build Number:** [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) (brotli pre-compressed)
+**Build Number:** [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) (brotli pre-compressed)
 **Tag:** `release-2.7.1` (`39363c98`)
 **Release ticket:** [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) — full statistics,
 test report, firmware-support list and USP definition changes
 **Milestone:** [2.7.1](https://github.com/linksys/PrivacyGUI/milestone/18) — 41 issues
 
-> **Which build do I flash?** 651 and 652 are the same tree. **652** is built with `Compress=true`:
+> **Which build do I flash?** 561 and 562 are the same tree. **562** is built with `Compress=true`:
 > the large static assets are brotli `-q11`'d and the originals **deleted**, so it only runs on
 > firmware carrying the matching lighttpd rewrite rules — without them every compressed asset 404s
-> and the page comes up blank. **651** is the uncompressed artifact and has no such requirement. A
+> and the page comes up blank. **561** is the uncompressed artifact and has no such requirement. A
 > lighttpd config tolerant of both was measured to be impossible, so this is a build-side choice: if
-> you are unsure what the image serves, take 651.
+> you are unsure what the image serves, take 561.
 
 ### What this version requires from the firmware
 

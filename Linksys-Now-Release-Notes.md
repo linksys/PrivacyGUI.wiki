@@ -3,6 +3,22 @@
 
 ---
 
+## 1.3.2
+
+### 2026/09/18
+
+[Build Number 700563](http://fw-qa-internal.lswf.net/private-gui-olympus/563/linksysnow.tgz)
+
+[#1583](https://github.com/linksys/PrivacyGUI/issues/1583) - feat: AutoIPoE - IPoE (MAP-E / IPIP) support in Internet Settings and the PnP troubleshooter
+
+[#1566](https://github.com/linksys/PrivacyGUI/issues/1566) - chore: stamp the source revision in the log and UI, and gate remote assistance behind a build flag
+
+[#1558](https://github.com/linksys/PrivacyGUI/issues/1558) - fix: remote assistance session polling never runs due to an inverted expiredIn sign assumption
+
+[#1559](https://github.com/linksys/PrivacyGUI/issues/1559) - fix: DUT is not notified when a remote assistance session leaves ACTIVE
+
+[#1560](https://github.com/linksys/PrivacyGUI/issues/1560) - fix: stale state.pin blocks createPin, leaving a new session with no PIN shown
+
 ## 1.3.0
 
 ### 2026/07/09

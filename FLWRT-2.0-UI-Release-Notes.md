@@ -15,10 +15,18 @@ Notes start at **2.7.1**. For 2.0.0 – 2.7.0 the notes live in each version's r
 
 ### 2026/09/18
 
-**Build Number:** TBD
+**Build Number:** [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) (brotli pre-compressed)
+**Tag:** `release-2.7.1` (`39363c98`)
 **Release ticket:** [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) — full statistics,
 test report, firmware-support list and USP definition changes
 **Milestone:** [2.7.1](https://github.com/linksys/PrivacyGUI/milestone/18) — 41 issues
+
+> **Which build do I flash?** 651 and 652 are the same tree. **652** is built with `Compress=true`:
+> the large static assets are brotli `-q11`'d and the originals **deleted**, so it only runs on
+> firmware carrying the matching lighttpd rewrite rules — without them every compressed asset 404s
+> and the page comes up blank. **651** is the uncompressed artifact and has no such requirement. A
+> lighttpd config tolerant of both was measured to be impossible, so this is a build-side choice: if
+> you are unsure what the image serves, take 651.
 
 > ### ⚠️ Firmware compatibility: FL-WRT 2.0 only
 >

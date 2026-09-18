@@ -9,6 +9,40 @@ Release notes for **Linksys Now on FL-WRT 2.0** — the USP / TR-181 line of the
 Notes start at **2.7.1**. For 2.0.0 – 2.7.0 the notes live in each version's release ticket
 (search the repo for `📦 Release 2.x` with the `release-summary` label).
 
+## Versions
+
+Newest first. **Firmware** is what the build requires, not what it prefers — see each version's own
+notice for which parts are hard requirements.
+
+| Version | Date | UI Build | Firmware | Full notes |
+|---|---|---|---|---|
+| **2.7.1** | 2026/09/18 | [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
+
+<!-- ===========================================================================
+     HOW TO ADD A VERSION — the page only stays readable if you do both steps.
+
+     1. Add a row to the table above (newest first), and add the version's
+        `release-2.x` tag date, UI build links and firmware requirement.
+
+     2. WRAP THE PREVIOUS VERSION'S SECTION IN <details>, like this:
+
+            <details>
+            <summary><b>2.7.1</b> — 2026/09/18 · builds 651 · 652</summary>
+
+            ...the whole section, unchanged...
+
+            </details>
+
+        Only the newest version stays expanded. Skipping this is how the page
+        turns into 2,000 lines: a 2.x release carries 40–112 issues, which is
+        ~126–250 lines each, against ~16 for a 1.x release.
+
+     Note the trade-off this format was chosen with (Austin, 2026-09-18): text
+     inside a collapsed <details> is not found by Ctrl-F in every browser. If you
+     are looking for an issue number across versions, search the milestone or the
+     release tickets instead of this page.
+     =========================================================================== -->
+
 ---
 
 ## 2.7.1

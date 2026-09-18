@@ -16,13 +16,27 @@ notice for which parts are hard requirements.
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
-| **2.7.1** | 2026/09/18 | [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
+| **[2.7.1](#v2.7.1)** | 2026/09/18 | [651](http://fw-qa-internal.lswf.net/private-gui-olympus/651/linksysnow.tgz) · [652](http://fw-qa-internal.lswf.net/private-gui-olympus/652/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
 
 <!-- ===========================================================================
      HOW TO ADD A VERSION — the page only stays readable if you do both steps.
 
-     1. Add a row to the table above (newest first), and add the version's
-        `release-2.x` tag date, UI build links and firmware requirement.
+     1. Add a row to the table above (newest first) with the version's
+        `release-2.x` tag date, UI build links and firmware requirement. Link the
+        version cell to its anchor: `| **[2.7.2](#v2.7.2)** | ... |`.
+
+     1b. Give the new version an explicit anchor and KEEP IT OUTSIDE <details>:
+
+            <a id="v2.7.2"></a>
+
+            ## 2.7.2
+
+         Outside is the whole point. An anchor inside a collapsed <details> scrolls
+         the browser to hidden content -- some browsers auto-expand, Safari does not.
+         Outside, the jump lands on the visible <summary>, which the reader clicks.
+         Do not rely on GitHub's own heading anchor either: `## 2.7.1` becomes `#271`
+         (dots stripped), which both collides across version schemes and changes if
+         anyone edits the heading text.
 
      2. WRAP THE PREVIOUS VERSION'S SECTION IN <details>, like this:
 
@@ -44,6 +58,8 @@ notice for which parts are hard requirements.
      =========================================================================== -->
 
 ---
+
+<a id="v2.7.1"></a>
 
 ## 2.7.1
 

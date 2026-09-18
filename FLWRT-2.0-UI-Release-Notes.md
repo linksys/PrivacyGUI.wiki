@@ -78,6 +78,9 @@ test report, firmware-support list and USP definition changes
 > "Hard" and "Graceful" are read off the generated models: an `optional` leaf is absent-tolerant, a
 > required one makes the whole read fail. Verified on M60TB-EU `2.0.1.x`.
 
+<details>
+<summary><b>All 41 issues in this release</b> — features, enhancements, fixes, internals</summary>
+
 ### New Features
 
 [#1547](https://github.com/linksys/PrivacyGUI/issues/1547) - feat: Firmware auto-update — the router checks, downloads and installs its own firmware (epic)
@@ -157,6 +160,8 @@ test report, firmware-support list and USP definition changes
 [#1561](https://github.com/linksys/PrivacyGUI/issues/1561) - chore: Firmware epic follow-ups — PnP re-entry persistence, a dead back handler, and one unseen `fwup_state`
 
 [#1571](https://github.com/linksys/PrivacyGUI/issues/1571) - chore: Known issue — the app deliberately maps `fwup_state=5` to "rebooting", disagreeing with the definition it generates from
+
+</details>
 
 ### Dependencies
 

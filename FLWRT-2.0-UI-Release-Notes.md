@@ -68,6 +68,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 **Build Number:** [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) (brotli pre-compressed)
 **Tag:** `release-2.7.1` (`39363c98`)
+**Testing FW Image:** 2.0.2-RC1 — [FW_Pinnacle2.0_v2.0.2.26091900_release.img](https://fw-qa-internal.lswf.net/fw.linksyswrt.build.fw.pipeline/622/FW_Pinnacle2.0_v2.0.2.26091900_release.img) · [FW_Pinnacle2.0v2_v2.0.2.26091900_release.img](https://fw-qa-internal.lswf.net/fw.linksyswrt.build.fw.pipeline/620/FW_Pinnacle2.0v2_v2.0.2.26091900_release.img) (signed and production variants in the [source comment](https://github.com/linksys/LinksysWRT/issues/543#issuecomment-5740725184))
 **Release ticket:** [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) — full statistics,
 test report, firmware-support list and USP definition changes
 **Milestone:** [2.7.1](https://github.com/linksys/PrivacyGUI/milestone/18) — 41 issues

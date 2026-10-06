@@ -17,7 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
-| **[2.7.2](#v2.7.2)** | 2026/10/06 | TBD | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
+| **[2.7.2](#v2.7.2)** | 2026/10/06 | [565](http://fw-qa-internal.lswf.net/private-gui-olympus/565/linksysnow.tgz) · [566](http://fw-qa-internal.lswf.net/private-gui-olympus/566/linksysnow.tgz) | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
 | **[2.7.1](#v2.7.1)** | 2026/09/18 | [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
 
 <!-- ===========================================================================
@@ -67,11 +67,17 @@ requires from the firmware* table says which individual parts are hard and which
 
 ### 2026/10/06
 
-**Build Number:** TBD
+**Build Number:** [565](http://fw-qa-internal.lswf.net/private-gui-olympus/565/linksysnow.tgz) · [566](http://fw-qa-internal.lswf.net/private-gui-olympus/566/linksysnow.tgz) (brotli pre-compressed)
 **Tag:** `release-2.7.2` (`1dc3c510`)
 **Testing FW Image:** TBD
 **Release ticket:** [#1657](https://github.com/linksys/PrivacyGUI/issues/1657): full statistics, test report, firmware-support list and USP definition changes
 **Milestone:** [2.7.2](https://github.com/linksys/PrivacyGUI/milestone/19): 57 issues. 33 are listed below as this version's work and 14 as carried for QA re-verification. The other 10 are screenshot-baseline bookkeeping (8) and two tickets closed with no 2.7.2 change (#1051, #1317); see the release ticket.
+
+> **Which build do I flash?** 565 and 566 are the same tree. **566** is built with `Compress=true`:
+> the large static assets are brotli `-q11`'d and the originals **deleted**, so it only runs on
+> firmware carrying the matching lighttpd rewrite rules; without them every compressed asset 404s
+> and the page comes up blank. **565** is the uncompressed artifact and has no such requirement. If
+> you are unsure what the image serves, take 565.
 
 ### What this version requires from the firmware
 

@@ -17,6 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
+| **[2.7.2](#v2.7.2)** | TBD | TBD | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
 | **[2.7.1](#v2.7.1)** | 2026/09/18 | [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
 
 <!-- ===========================================================================
@@ -60,7 +61,135 @@ requires from the firmware* table says which individual parts are hard and which
 
 ---
 
+<a id="v2.7.2"></a>
+
+## 2.7.2
+
+### TBD
+
+**Build Number:** TBD
+**Tag:** `release-2.7.2` (TBD)
+**Testing FW Image:** TBD
+**Release ticket:** [#1657](https://github.com/linksys/PrivacyGUI/issues/1657): full statistics, test report, firmware-support list and USP definition changes
+**Milestone:** [2.7.2](https://github.com/linksys/PrivacyGUI/milestone/19): 57 issues. 33 are listed below as this version's work and 14 as carried for QA re-verification. The other 10 are screenshot-baseline bookkeeping (8) and two tickets closed with no 2.7.2 change (#1051, #1317); see the release ticket.
+
+### What this version requires from the firmware
+
+Everything 2.7.1 required still applies. 2.7.2 adds two firmware features of its own:
+
+| Feature | Requires | If the firmware does not serve it |
+|---|---|---|
+| MAC filtering (Instant Privacy + MAC Filtering) | `Device.WiFi.DataElements.Network.X_LINKSYS_MACFilterMode` / `X_LINKSYS_MACFilterList`, `X_LINKSYS_SetMACFilter()` | **Gated.** Checked once at login. Without it, there is no MAC Filtering tab, and Instant Privacy shows a load error and cannot save. The old per-AP path is no longer used (FL-WRT 2.0 refuses it). |
+| Time zone | `Device.Time.X_LINKSYS_TimeZones.*`, `X_LINKSYS_TimeZoneID`, `X_LINKSYS_AutoAdjustForDST`, `X_LINKSYS_SetTimeSettings()` | **Graceful for reads.** The page falls back to its built-in zone table. **Saving a zone needs `SetTimeSettings()`.** |
+
+Remote Assistance's new features also need Guardian's USP v2 read APIs. A Guardian without
+`/usp/health` falls back to the previous reachability check.
+
+<details>
+<summary><b>All 2.7.2 issues</b>: features, fixes, internals, and the QA re-verification list</summary>
+
+### New Features
+
+[#1575](https://github.com/linksys/PrivacyGUI/issues/1575) - feat: Remote Assistance moves onto Guardian's USP read APIs (epic)
+
+[#1580](https://github.com/linksys/PrivacyGUI/issues/1580) - feat: Remote Assistance: a notification history timeline for the session
+
+[#1576](https://github.com/linksys/PrivacyGUI/issues/1576) - feat: Remote Assistance: the reachability check uses Guardian's real health endpoint
+
+[#1578](https://github.com/linksys/PrivacyGUI/issues/1578) - feat: Remote Assistance: a diagnostic whose result push was lost is recovered
+
+[#1577](https://github.com/linksys/PrivacyGUI/issues/1577) - feat: Remote Assistance: the session tells "device offline" from "connection dropped"
+
+[#1626](https://github.com/linksys/PrivacyGUI/issues/1626) - feat: Remote Assistance: Internet Settings is view-only
+
+[#1627](https://github.com/linksys/PrivacyGUI/issues/1627) - feat: Remote Assistance: an expired session ends cleanly instead of asking for the router password
+
+[#1636](https://github.com/linksys/PrivacyGUI/issues/1636) - feat: MAC Filtering Wi-Fi tab (Deny), sharing one firmware filter with Instant Privacy (Allow)
+
+[#1635](https://github.com/linksys/PrivacyGUI/issues/1635) - feat: Features the firmware does not support are hidden, decided once at login
+
+[#1609](https://github.com/linksys/PrivacyGUI/issues/1609) - feat: Time zone uses the firmware's own zone list and save command; the clock is right under DST
+
+### Bug Fixes
+
+[#1000](https://github.com/linksys/PrivacyGUI/issues/1000) - fix: PnP: the Guest Wi-Fi page no longer shows twice after renaming Wi-Fi
+
+[#1490](https://github.com/linksys/PrivacyGUI/issues/1490) - fix: PnP: the Wi-Fi password matches what was set in the flow
+
+[#1491](https://github.com/linksys/PrivacyGUI/issues/1491) - fix: PnP: saving the Guest Wi-Fi page again no longer changes the password
+
+[#1141](https://github.com/linksys/PrivacyGUI/issues/1141) - fix: Topology: clicking the master node opens the router, not a client
+
+[#1630](https://github.com/linksys/PrivacyGUI/issues/1630) - fix: Topology: on a phone, devices are listed with Devices on
+
+[#1441](https://github.com/linksys/PrivacyGUI/issues/1441) - fix: Topology: a node's parent is never guessed, and a loop in the reported mesh no longer hangs the page
+
+[#1442](https://github.com/linksys/PrivacyGUI/issues/1442) - fix: Topology: the backhaul rate says it is not your internet speed
+
+[#1464](https://github.com/linksys/PrivacyGUI/issues/1464) - fix: Topology: a wired backhaul with no reported link type is no longer drawn as Wi-Fi
+
+[#1159](https://github.com/linksys/PrivacyGUI/issues/1159) - fix: Devices: Clear no longer brings offline devices into the online list
+
+[#1543](https://github.com/linksys/PrivacyGUI/issues/1543) - fix: Port Forwarding dialogs: Add/Save reflects the fields as typed
+
+[#1623](https://github.com/linksys/PrivacyGUI/issues/1623) - fix: Remote Assistance no longer hangs on the splash screen (the page reloaded itself on every load)
+
+[#1579](https://github.com/linksys/PrivacyGUI/issues/1579) - fix: A diagnostic that succeeded with no output is shown as succeeded, not "Unknown"
+
+[#1533](https://github.com/linksys/PrivacyGUI/issues/1533) - fix: A command the router refuses is reported as failed, not as success
+
+[#1531](https://github.com/linksys/PrivacyGUI/issues/1531) - fix: Mascot: announcements are no longer lost, wrong, or impossible for 4 of 9 triggers
+
+[#1641](https://github.com/linksys/PrivacyGUI/issues/1641) - fix: Login no longer throws an internal error while redirecting
+
+### Under the Hood
+
+[#1614](https://github.com/linksys/PrivacyGUI/issues/1614) - chore: ui_kit v3.5.0: the topology becomes a general graph widget, with search, pan and zoom
+
+[#1587](https://github.com/linksys/PrivacyGUI/issues/1587) - refactor: Live updates refresh the shared data, not the form being edited; conflicts are caught at Save
+
+[#1615](https://github.com/linksys/PrivacyGUI/issues/1615) - fix: Live updates actually re-read the data (six data sources fixed)
+
+[#1631](https://github.com/linksys/PrivacyGUI/issues/1631) - fix: The device list can no longer be overwritten by an older read
+
+[#1620](https://github.com/linksys/PrivacyGUI/issues/1620) - fix: One definition of "internet online" for the dashboard and the page banner
+
+[#1622](https://github.com/linksys/PrivacyGUI/issues/1622) - refactor: One way to protect a page with unsaved changes
+
+[#1621](https://github.com/linksys/PrivacyGUI/issues/1621) - chore: Nine unused firmware-update members deleted
+
+[#1602](https://github.com/linksys/PrivacyGUI/issues/1602) - fix: PnP completion and diagnostics screens fit narrow widths in every language
+
+### Carried for QA re-verification
+
+Fixed in earlier releases. Listed in 2.7.2 so QA re-tests them on this build; no 2.7.2 code
+changes them.
+
+[#970](https://github.com/linksys/PrivacyGUI/issues/970) · [#1008](https://github.com/linksys/PrivacyGUI/issues/1008) · [#1010](https://github.com/linksys/PrivacyGUI/issues/1010) · [#1032](https://github.com/linksys/PrivacyGUI/issues/1032) · [#1035](https://github.com/linksys/PrivacyGUI/issues/1035) · [#1059](https://github.com/linksys/PrivacyGUI/issues/1059) · [#1081](https://github.com/linksys/PrivacyGUI/issues/1081) · [#1143](https://github.com/linksys/PrivacyGUI/issues/1143) · [#1145](https://github.com/linksys/PrivacyGUI/issues/1145) · [#1148](https://github.com/linksys/PrivacyGUI/issues/1148) · [#1157](https://github.com/linksys/PrivacyGUI/issues/1157) · [#1158](https://github.com/linksys/PrivacyGUI/issues/1158) · [#1427](https://github.com/linksys/PrivacyGUI/issues/1427) · [#1431](https://github.com/linksys/PrivacyGUI/issues/1431)
+
+</details>
+
+### Dependencies
+
+| Package | Version | Previous |
+|---|---|---|
+| Flutter SDK | 3.47.2 | 3.47.2 |
+| ui_kit_library / generative_ui | v3.5.0 | v3.3.2 |
+| sliver_dashboard | ^2.7.0 | ^2.7.0 |
+| usp-codegen | 0.17.0 | 0.16.0 |
+| usp-client (WASM) | 0.13.0 | 0.12.0 |
+
+Upstream USP definition PRs consumed: `usp_framework#70`, `#71`, `#75`. Four new generated
+definitions (network MAC filter and its operation, the time zone catalogue, the time-settings
+operation); see [#1657](https://github.com/linksys/PrivacyGUI/issues/1657)
+for the per-file breakdown.
+
+---
+
 <a id="v2.7.1"></a>
+
+<details>
+<summary><b>2.7.1</b> — 2026/09/18 · builds 561 · 562</summary>
 
 ## 2.7.1
 
@@ -193,3 +322,5 @@ required one makes the whole read fail. Verified on M60TB-EU `2.0.1.x`.
 Upstream USP definition PRs consumed: `usp_framework#57`, `#64`, `#65`, `#66`. Two new generated
 definitions (firmware auto-update, EasyMesh network info); see [#1591](https://github.com/linksys/PrivacyGUI/issues/1591)
 for the per-file breakdown.
+
+</details>

@@ -3,6 +3,18 @@
 
 ---
 
+## 1.3.3
+
+### 2026/10/08
+
+Build number pending.
+
+[#1652](https://github.com/linksys/PrivacyGUI/issues/1652) - fix: Refresh never re-read client Wi-Fi signals; the app now asks the nodes for a live read
+
+[#1637](https://github.com/linksys/PrivacyGUI/issues/1637) - fix: remote assistance session-end fixes and read-only remote mode
+
+[#1668](https://github.com/linksys/PrivacyGUI/issues/1668) - fix: cancelling the dashboard WiFi toggle confirmation throws a TypeError
+
 ## 1.3.2
 
 ### 2026/09/18

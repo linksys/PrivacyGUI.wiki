@@ -7,7 +7,7 @@
 
 ### 2026/10/08
 
-Build number pending.
+[Build Number 700568](http://fw-qa-internal.lswf.net/private-gui-olympus/568/linksysnow.tgz)
 
 [#1652](https://github.com/linksys/PrivacyGUI/issues/1652) - fix: Refresh never re-read client Wi-Fi signals; the app now asks the nodes for a live read
 

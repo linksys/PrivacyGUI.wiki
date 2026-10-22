@@ -3,6 +3,14 @@
 
 ---
 
+## 1.3.4
+
+### 2026/10/22
+
+[Build Number 700571](http://fw-qa-internal.lswf.net/private-gui-olympus/571/linksysnow.tgz)
+
+[#1683](https://github.com/linksys/PrivacyGUI/issues/1683) - fix: saving a Wi-Fi change no longer shows an Unknown error or leaves the Processing spinner stuck when the save drops the client
+
 ## 1.3.3
 
 ### 2026/10/08

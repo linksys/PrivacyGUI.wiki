@@ -17,6 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
+| **[2.7.3](#v2.7.3)** | 2026/10/30 | [572](http://fw-qa-internal.lswf.net/private-gui-olympus/572/linksysnow.tgz) | FL-WRT 2.0 (`2.0.3.x`) | [#1746](https://github.com/linksys/PrivacyGUI/issues/1746) |
 | **[2.7.2](#v2.7.2)** | 2026/10/06 | [565](http://fw-qa-internal.lswf.net/private-gui-olympus/565/linksysnow.tgz) · [566](http://fw-qa-internal.lswf.net/private-gui-olympus/566/linksysnow.tgz) | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
 | **[2.7.1](#v2.7.1)** | 2026/09/18 | [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
 
@@ -61,7 +62,155 @@ requires from the firmware* table says which individual parts are hard and which
 
 ---
 
+<a id="v2.7.3"></a>
+
+## 2.7.3
+
+### 2026/10/30
+
+**Build Number:** [572](http://fw-qa-internal.lswf.net/private-gui-olympus/572/linksysnow.tgz) (brotli pre-compressed only)
+**Tag:** `release-2.7.3` (`05bdf92a`)
+**Testing FW Image:** TBD
+**Release ticket:** [#1746](https://github.com/linksys/PrivacyGUI/issues/1746): full statistics, test report, firmware-support list and USP definition changes
+**Milestone:** [2.7.3](https://github.com/linksys/PrivacyGUI/milestone/21): 40 issues. 37 are listed below. The other three have no 2.7.3 code: #972 and #1562 were fixed in firmware, and #1426 could not be reproduced and is waiting for QA to re-test; see the release ticket.
+
+> **One build this time.** 572 is built with `Compress=true`: the large static assets are brotli
+> `-q11`'d and the originals **deleted**. The firmware now serves the pre-compressed assets, so
+> unlike 2.7.2 there is no uncompressed build. On an image without the matching lighttpd rewrite
+> rules, every compressed asset 404s and the page comes up blank.
+
+### What this version requires from the firmware
+
+Everything 2.7.2 required still applies. 2.7.3 reads much more of the firmware's own contract, and
+**four pages are not gated**: on firmware without these paths the page fails to load instead of
+hiding a switch.
+
+| Feature | Requires | If the firmware does not serve it |
+|---|---|---|
+| Administration (UPnP, SIP ALG) | `Device.UPnP.Device.Enable` / `UPnPIGD`, `Device.Firewall.ConnectionTracking.SIP.Enable` | **The page fails to load.** |
+| Wi-Fi Advanced (steering) | `Device.X_LINKSYS_Mesh.ClientSteeringEnabled` / `NodeSteeringEnabled` | **The tab fails to load**, DFS included. |
+| Firewall | linksys/FWDEV#204's rule names | **The page fails to load** if no rule name matches. One missing rule locks only its switch. |
+| Internet Settings, PnP ISP step | WAN `LowerLayers`, PPP `LCPEcho` / `LCPEchoRetry` | **The page fails to load.** |
+| MLO switch | `Device.X_LINKSYS_Mesh.MLOEnabled` / `MLOStatus` | **Gated.** No MLO card. |
+| NAT / Dynamic routing | `Device.Routing.RIP.Enable` | **Gated.** No radio; static routes still work. |
+| Add nodes over BLE | `Device.X_LINKSYS_BLEOnboarding.*` | **Gated.** No "Add nodes" in the topology or PnP. |
+| Auto-IPoE | `Device.X_LINKSYS_AutoIPoE.*` | **Gated.** No IPoE option. Only on product profiles that enable it. |
+| Management over Wi-Fi | Firewall rule `RULE_MGMT_WIFI_ACCESS` | That switch is hidden. |
+| Node reboot / factory reset | `X_LINKSYS_Reboot()` / `X_LINKSYS_FactoryReset()`, `X_LINKSYS_SupportedOperations` | An agent that does not list the operation has no button. |
+| Device names and merge | `Hosts.Host.{i}.X_LINKSYS_*`, `X_LINKSYS_DetectedName` | **Graceful.** Names fall back to the hostname; a client on two interfaces shows twice. |
+
+Gated features are decided once at login and are hidden in Remote Assistance. Every read is also
+stricter: a table row that lacks one of its required fields now fails the read, where 2.7.2 read a
+default.
+
+<details>
+<summary><b>All 2.7.3 issues</b>: features, fixes and internals</summary>
+
+### New Features
+
+[#1688](https://github.com/linksys/PrivacyGUI/issues/1688) - feat: Topology: the mesh is built from the firmware's DataElements, and wired clients sit under their node
+
+[#879](https://github.com/linksys/PrivacyGUI/issues/879) - feat: Topology: add nodes over Bluetooth from the controller's node menu
+
+[#1734](https://github.com/linksys/PrivacyGUI/issues/1734) - feat: PnP: add nodes from the Your Network step
+
+[#1738](https://github.com/linksys/PrivacyGUI/issues/1738) - feat: Add nodes: several nodes in one session, each with its own status
+
+[#876](https://github.com/linksys/PrivacyGUI/issues/876) - feat: Topology: reboot or factory-reset one mesh node
+
+[#1693](https://github.com/linksys/PrivacyGUI/issues/1693) - feat: Devices: manufacturer, model, OS and type come from the firmware
+
+[#1691](https://github.com/linksys/PrivacyGUI/issues/1691) - feat: Devices: name a client or the router, with location and type
+
+[#1686](https://github.com/linksys/PrivacyGUI/issues/1686) - feat: Devices: band, rates and connected node for extender and MLO clients
+
+[#1660](https://github.com/linksys/PrivacyGUI/issues/1660) - feat: Administration: UPnP switch
+
+[#1694](https://github.com/linksys/PrivacyGUI/issues/1694) - feat: Administration: SIP ALG switch
+
+[#1696](https://github.com/linksys/PrivacyGUI/issues/1696) - feat: Administration: management over Wi-Fi switch
+
+[#1661](https://github.com/linksys/PrivacyGUI/issues/1661) - feat: Wi-Fi Advanced: Client Steering and Node Steering switches
+
+[#1692](https://github.com/linksys/PrivacyGUI/issues/1692) - feat: Wi-Fi Advanced: MLO switch
+
+[#1100](https://github.com/linksys/PrivacyGUI/issues/1100) - feat: Static Routing: NAT / Dynamic routing switch, 20-route limit and 1.0's route checks
+
+[#1597](https://github.com/linksys/PrivacyGUI/issues/1597) - feat: Internet Settings: switch between every WAN type
+
+[#762](https://github.com/linksys/PrivacyGUI/issues/762) - feat: Internet Settings: bridge mode works on FL-WRT 2.0
+
+[#839](https://github.com/linksys/PrivacyGUI/issues/839) - feat: Internet Settings: PPTP with 1.0's fields and checks
+
+[#840](https://github.com/linksys/PrivacyGUI/issues/840) - feat: Internet Settings: L2TP with 1.0's fields and checks
+
+Auto-IPoE ([#1664](https://github.com/linksys/PrivacyGUI/pull/1664)) - feat: Internet Settings and PnP: Auto-IPoE, on routers whose firmware offers it
+
+### Bug Fixes
+
+[#1611](https://github.com/linksys/PrivacyGUI/issues/1611) - fix: Firewall: the eight switches work on FL-WRT 2.0
+
+[#1080](https://github.com/linksys/PrivacyGUI/issues/1080) - fix: Port Range Forwarding and Triggering match Linksys Now 1.x
+
+[#1687](https://github.com/linksys/PrivacyGUI/issues/1687) - fix: IPv6 Port Service: rule limits and errors match the firmware
+
+[#1499](https://github.com/linksys/PrivacyGUI/issues/1499) - fix: Wi-Fi Settings: no false "Something went wrong" after changing the Wi-Fi name
+
+[#1460](https://github.com/linksys/PrivacyGUI/issues/1460) - fix: Remote Assistance: Wi-Fi Settings no longer reports a successful save as failed
+
+[#1510](https://github.com/linksys/PrivacyGUI/issues/1510) - fix: Internet Settings: switching to bridge mode no longer fails
+
+[#1098](https://github.com/linksys/PrivacyGUI/issues/1098) - fix: PnP: "Try again" works on the "Couldn't establish a connection" page
+
+[#1151](https://github.com/linksys/PrivacyGUI/issues/1151) - fix: Manual Tools: Traceroute no longer times out
+
+[#1719](https://github.com/linksys/PrivacyGUI/issues/1719) - fix: Devices: a client on Wi-Fi and Ethernet is listed once
+
+[#1665](https://github.com/linksys/PrivacyGUI/issues/1665) - fix: Device Information card shows the router's MAC, not "GATEWAY"
+
+[#1735](https://github.com/linksys/PrivacyGUI/issues/1735) - fix: Instant Privacy can be turned on with no client online
+
+[#1046](https://github.com/linksys/PrivacyGUI/issues/1046) - fix: Wi-Fi Settings: Guest Wi-Fi shows its security options
+
+[#1453](https://github.com/linksys/PrivacyGUI/issues/1453) - fix: Dashboard: a card's detail button closes the card before opening the page
+
+[#1121](https://github.com/linksys/PrivacyGUI/issues/1121) - fix: PDF report: a node's client count counts online clients only
+
+[#1212](https://github.com/linksys/PrivacyGUI/issues/1212) - fix: A lost connection is reported as a network error, not "invalid input"
+
+[#1315](https://github.com/linksys/PrivacyGUI/issues/1315) - fix: Screen readers announce controls in the user's language
+
+### Under the Hood
+
+[#1654](https://github.com/linksys/PrivacyGUI/issues/1654) - refactor: usp-codegen 0.19.0: every table is read as a list, and every row is picked by what identifies it
+
+[#1681](https://github.com/linksys/PrivacyGUI/issues/1681) - refactor: No view or model reaches a service directly, and a test keeps it so
+
+[#905](https://github.com/linksys/PrivacyGUI/issues/905) - test: Screenshot coverage for spinners, snackbars and dialogs
+
+</details>
+
+### Dependencies
+
+| Package | Version | Previous |
+|---|---|---|
+| Flutter SDK | 3.47.2 | 3.47.2 |
+| ui_kit_library / generative_ui | v3.5.0 | v3.5.0 |
+| sliver_dashboard | ^2.7.0 | ^2.7.0 |
+| usp-codegen | 0.19.0 | 0.17.0 |
+| usp-client (WASM) | 0.13.0 | 0.13.0 |
+
+All of `lib/generated/` is regenerated by usp-codegen 0.19.0 from `usp_framework` `main`. One
+definition (PPTP / L2TP's tunnel interface) is taken from `usp_framework#105` before it merges; see
+[#1746](https://github.com/linksys/PrivacyGUI/issues/1746) for the per-file
+breakdown and the recheck.
+
+---
+
 <a id="v2.7.2"></a>
+
+<details>
+<summary><b>2.7.2</b> — 2026/10/06 · builds 565 · 566</summary>
 
 ## 2.7.2
 
@@ -189,6 +338,8 @@ Upstream USP definition PRs consumed: `usp_framework#70`, `#71`, `#75`. Four new
 definitions (network MAC filter and its operation, the time zone catalogue, the time-settings
 operation); see [#1657](https://github.com/linksys/PrivacyGUI/issues/1657)
 for the per-file breakdown.
+
+</details>
 
 ---
 

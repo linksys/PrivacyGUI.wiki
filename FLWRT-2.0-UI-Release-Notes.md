@@ -70,7 +70,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 **Build Number:** [572](http://fw-qa-internal.lswf.net/private-gui-olympus/572/linksysnow.tgz) (brotli pre-compressed only)
 **Tag:** `release-2.7.3` (`05bdf92a`)
-**Testing FW Image:** TBD
+**Testing FW Image:** 2.0.4-RC2 — [FW_Pinnacle2.0_v2.0.4.26103108_release.img](https://fw-qa-internal.lswf.net/fw.linksyswrt.build.fw.pipeline/736/FW_Pinnacle2.0_v2.0.4.26103108_release.img) · [FW_Pinnacle2.0v2_v2.0.4.26103108_release.img](https://fw-qa-internal.lswf.net/fw.linksyswrt.build.fw.pipeline/734/FW_Pinnacle2.0v2_v2.0.4.26103108_release.img) (signed and production variants in [linksys/FWDEV#223](https://github.com/linksys/FWDEV/issues/223)); it bundles this build, 572
 **Release ticket:** [#1746](https://github.com/linksys/PrivacyGUI/issues/1746): full statistics, test report, firmware-support list and USP definition changes
 **Milestone:** [2.7.3](https://github.com/linksys/PrivacyGUI/milestone/21): 40 issues. 37 are listed below. The other three have no 2.7.3 code: #972 and #1562 were fixed in firmware, and #1426 could not be reproduced and is waiting for QA to re-test; see the release ticket.
 

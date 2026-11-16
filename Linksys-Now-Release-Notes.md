@@ -3,6 +3,22 @@
 
 ---
 
+## 1.3.5
+
+### 2026/11/16
+
+[Build Number 700576](http://fw-qa-internal.lswf.net/private-gui-olympus/576/linksysnow.tgz) - default build, no Router AI
+
+[Build Number 700577](http://fw-qa-internal.lswf.net/private-gui-olympus/577/linksysnow.tgz) - Router AI build (`ENABLE_ROUTER_AI=true`)
+
+[#1409](https://github.com/linksys/PrivacyGUI/issues/1409), [#1410](https://github.com/linksys/PrivacyGUI/issues/1410), [#1412](https://github.com/linksys/PrivacyGUI/issues/1412) - feat: warn before a WiFi change makes the printed QR codes stop working, and hand out a new printable QR; the hints sit above the WiFi fields
+
+[#1748](https://github.com/linksys/PrivacyGUI/issues/1748) - fix: saving no longer fails with ErrorAlreadyMaster after Auto Master completes and the user logs in again
+
+[#1767](https://github.com/linksys/PrivacyGUI/issues/1767) - fix: clearer Client Steering and Node Steering descriptions, and WiFi spelled the same way everywhere
+
+[#1768](https://github.com/linksys/PrivacyGUI/pull/1768) - feat: Router AI loader and session lifecycle; the widget shows only after login ([#1813](https://github.com/linksys/PrivacyGUI/pull/1813)). Off by default: only build 700577 has it
+
 ## 1.3.4
 
 ### 2026/10/22

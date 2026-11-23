@@ -3,6 +3,30 @@
 
 ---
 
+## 1.3.6
+
+### 2026/11/23
+
+[Build Number 700579](http://fw-qa-internal.lswf.net/private-gui-olympus/579/linksysnow.tgz) - default build, no Router AI
+
+[Build Number 700580](http://fw-qa-internal.lswf.net/private-gui-olympus/580/linksysnow.tgz) - Router AI build (`ENABLE_ROUTER_AI=true`)
+
+[#1896](https://github.com/linksys/PrivacyGUI/issues/1896) - fix: factory-default PnP on core7 routers (e.g. M63) no longer stays on "Your router is not ready yet" after the save; the check now tries the WiFi password first
+
+[#1847](https://github.com/linksys/PrivacyGUI/issues/1847) - fix: M63 (Pinnacle 2.3) gets Blink on the parent, Instant-Actions on child nodes, the night mode switch and its own router icon
+
+[#1764](https://github.com/linksys/PrivacyGUI/issues/1764) - fix: Instant-Verify's Internet status now matches the Dashboard
+
+[#1864](https://github.com/linksys/PrivacyGUI/issues/1864) - fix: scrolling pages are no longer cut short at the bottom
+
+[#1876](https://github.com/linksys/PrivacyGUI/issues/1876) - fix: a page exactly 600, 1240 or 1440 px wide uses the right grid; at 600 px the WiFi band cards no longer run off the screen
+
+[#1802](https://github.com/linksys/PrivacyGUI/issues/1802) - fix: layout fixes at 905 px, at 360 px and in short windows; the Vietnamese strings show their dates and times again
+
+[#1803](https://github.com/linksys/PrivacyGUI/issues/1803) - fix: 14 bugs found by new unit tests, in firmware update, PnP, Internet and WAN settings, guest WiFi, the login redirect, wired node pairing, the speed test, troubleshooting and the topology
+
+[#1861](https://github.com/linksys/PrivacyGUI/issues/1861), [#1849](https://github.com/linksys/PrivacyGUI/issues/1849) - removed: OTP, the cloud account login, Channel Finder, the support page's PIN flow and other code no screen reached. Please check login, logout and Support
+
 ## 1.3.5
 
 ### 2026/11/16

@@ -17,6 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
+| **[2.7.4](#v2.7.4)** | 2026/11/24 | [582](http://fw-qa-internal.lswf.net/private-gui-olympus/582/linksysnow.tgz) | FL-WRT 2.0 (`2.0.4.26112201`+) | [#1917](https://github.com/linksys/PrivacyGUI/issues/1917) |
 | **[2.7.3](#v2.7.3)** | 2026/10/30 | [572](http://fw-qa-internal.lswf.net/private-gui-olympus/572/linksysnow.tgz) | FL-WRT 2.0 (`2.0.3.x`) | [#1746](https://github.com/linksys/PrivacyGUI/issues/1746) |
 | **[2.7.2](#v2.7.2)** | 2026/10/06 | [565](http://fw-qa-internal.lswf.net/private-gui-olympus/565/linksysnow.tgz) · [566](http://fw-qa-internal.lswf.net/private-gui-olympus/566/linksysnow.tgz) | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
 | **[2.7.1](#v2.7.1)** | 2026/09/18 | [561](http://fw-qa-internal.lswf.net/private-gui-olympus/561/linksysnow.tgz) · [562](http://fw-qa-internal.lswf.net/private-gui-olympus/562/linksysnow.tgz) | FL-WRT 2.0 (`2.0.1.x`) | [#1591](https://github.com/linksys/PrivacyGUI/issues/1591) |
@@ -62,7 +63,137 @@ requires from the firmware* table says which individual parts are hard and which
 
 ---
 
+<a id="v2.7.4"></a>
+
+## 2.7.4
+
+### 2026/11/24
+
+**Build Number:** [582](http://fw-qa-internal.lswf.net/private-gui-olympus/582/linksysnow.tgz) (brotli pre-compressed only)
+**Tag:** `release-2.7.4` (`0ecfb1c1`)
+**Testing FW Image:** `2.0.4.26112201` or newer
+**Release ticket:** [#1917](https://github.com/linksys/PrivacyGUI/issues/1917): full statistics, test report, firmware-support list and USP definition changes
+**Milestone:** [2.7.4](https://github.com/linksys/PrivacyGUI/milestone/25): 49 issues. Those with 2.7.4 code are listed below; #1036, #1608, #1727 and #1856 were fixed or not reproduced on the firmware side, #1104 and #1432 were fixed in earlier releases and are re-verified by QA, and #1425 is a firmware issue (LinksysWRT#639).
+
+### What this version requires from the firmware
+
+Everything 2.7.3 required still applies. **The testing image must be `2.0.4.26112201` or newer.** 2.7.4 adds no capability gate: the new features read their paths directly, and all of them are present on `2.0.4.26111304` and `2.0.4.26112201`.
+
+| Feature | Requires | If the firmware does not serve it |
+|---|---|---|
+| Manual firmware upload (192 KiB HTTP chunks, no WebSocket) | feed_uspapi#44 (`2.0.4.26111804` or newer) | **Chunks can fail with partial writes.** There is no WebSocket fallback any more. |
+| Renaming the main Wi-Fi network while MLO is active | `2.0.4.26112201` (prplMesh 0444 / 0467) | On `2.0.4.26111304` the rename is answered with success and never applied; Wi-Fi Settings still says "saved", PnP reports the failure. |
+| DDNS page | `Device.DynamicDNS.Client.*` / `Server.*` | Not gated. |
+| Whole-network reboot / factory reset | `Device.WiFi.DataElements.Network.X_LINKSYS_RebootAll()` / `X_LINKSYS_FactoryResetAll()` | Not gated. |
+| WAN VLAN tagging on every WAN type | `Device.Ethernet.VLANTermination.*` | Not gated. |
+| Channel in use | `Device.WiFi.Radio.{i}.ChannelsInUse` | Not gated. |
+| Channel utilization | DataElements `Radio.*.Utilization`, `Radio.*.BSS.*.BSSID` | **Graceful.** Shows "—". |
+| Topology follows nodes joining and leaving | SSE object events on `Device.WiFi.DataElements.Network.Device.` | Not gated. |
+| DHCP reservation names, DMZ host by MAC | `StaticAddress.*.X_LINKSYS_Name`, `Firewall.DMZ.*.X_LINKSYS_DestMACAddress` | Not gated. |
+
+<details>
+<summary><b>All 2.7.4 issues</b>: features, fixes and internals</summary>
+
+### New Features
+
+[#641](https://github.com/linksys/PrivacyGUI/issues/641) - feat: DDNS settings page on FL-WRT 2.0
+
+[#1754](https://github.com/linksys/PrivacyGUI/issues/1754) - feat: Internet Settings: WAN VLAN tagging on every WAN type, a required VLAN ID and the priority
+
+[#1698](https://github.com/linksys/PrivacyGUI/issues/1698) - feat: DHCP reservations: a name per reservation, and the router's refusal reasons by name
+
+[#1775](https://github.com/linksys/PrivacyGUI/issues/1775) - feat: DMZ: the host by IP or by MAC, and the router's reason when it refuses a save
+
+[#1777](https://github.com/linksys/PrivacyGUI/issues/1777) - feat: Reboot and factory-reset the whole network
+
+[#1130](https://github.com/linksys/PrivacyGUI/issues/1130) - feat: Dashboard: the Firewall card shows what the internet can reach
+
+[#1702](https://github.com/linksys/PrivacyGUI/issues/1702) - feat: Network Status card: WAN DNS servers, PPP type and the active gateway
+
+[#1295](https://github.com/linksys/PrivacyGUI/issues/1295) - feat: WiFi Performance: channel utilization on the Channels tab
+
+[#1782](https://github.com/linksys/PrivacyGUI/issues/1782) - feat: Wi-Fi: show the channel the radio is actually on
+
+[#1312](https://github.com/linksys/PrivacyGUI/issues/1312) - feat: Dashboard card, preset and mascot text in the user's language
+
+[#1755](https://github.com/linksys/PrivacyGUI/issues/1755) - feat: Instant Privacy: a hardware privacy switch change shows without a reload
+
+[#1737](https://github.com/linksys/PrivacyGUI/issues/1737) - feat: MAC add dialog accepts a MAC typed without separators
+
+[#1751](https://github.com/linksys/PrivacyGUI/issues/1751) - feat: Renaming: the backhaul card names a renamed parent; the controller falls back to its host name
+
+[#1874](https://github.com/linksys/PrivacyGUI/issues/1874) - feat: Manual firmware upload in 192 KiB chunks over HTTP; the WebSocket path is removed
+
+### Bug Fixes
+
+[#1720](https://github.com/linksys/PrivacyGUI/issues/1720) - fix: Quick Setup keeps the password when only the WPA mode changes
+
+[#1736](https://github.com/linksys/PrivacyGUI/issues/1736) - fix: Instant Privacy manual add keeps focus while typing
+
+[#1829](https://github.com/linksys/PrivacyGUI/issues/1829) - fix: Port Forwarding, DHCP Reservation and IPv6 Port Service: address fields keep taking input after an error
+
+[#1433](https://github.com/linksys/PrivacyGUI/issues/1433) - fix: One unsaved-changes prompt when a page opens an editable sub-page
+
+[#1711](https://github.com/linksys/PrivacyGUI/issues/1711) - fix: Internet Settings: a save that fails partway shows what the router holds
+
+[#1072](https://github.com/linksys/PrivacyGUI/issues/1072) - fix: PPPoE without VLAN no longer writes VLAN ID 0
+
+[#1729](https://github.com/linksys/PrivacyGUI/issues/1729) - fix: Local Network: the DHCP pool is kept after a subnet mask change
+
+[#1722](https://github.com/linksys/PrivacyGUI/issues/1722) - fix: Node detail shows the router's LAN addresses
+
+[#1828](https://github.com/linksys/PrivacyGUI/issues/1828) - fix: Topology follows a mesh node joining or leaving
+
+[#1838](https://github.com/linksys/PrivacyGUI/issues/1838) - fix: Devices: a 0.0.0.0 address reads as no IPv4
+
+[#1811](https://github.com/linksys/PrivacyGUI/issues/1811) - fix: Wi-Fi Advanced: clearer Client Steering and Node Steering descriptions
+
+[#1911](https://github.com/linksys/PrivacyGUI/issues/1911) - fix: WiFi Performance: 2.4 GHz channel utilization no longer reads unknown
+
+[#1912](https://github.com/linksys/PrivacyGUI/issues/1912) - fix: Dashboard: the Firewall card updates right after a DMZ save
+
+[#1841](https://github.com/linksys/PrivacyGUI/issues/1841) - fix: PnP: the step bar is announced by screen readers again
+
+[#1844](https://github.com/linksys/PrivacyGUI/issues/1844) - fix: Dashboard: the connection banner is announced by screen readers
+
+### Under the Hood
+
+[#1511](https://github.com/linksys/PrivacyGUI/issues/1511) - refactor: PnP re-architected: one ShellRoute, steps as routes, Save before Your Network
+
+[#1787](https://github.com/linksys/PrivacyGUI/issues/1787) - chore: usp-client 0.16.0
+
+[#1414](https://github.com/linksys/PrivacyGUI/issues/1414) - chore: pubspec.lock committed and enforced
+
+[#1753](https://github.com/linksys/PrivacyGUI/issues/1753) - chore: ui_kit v3.5.0 → v3.6.10
+
+[#1836](https://github.com/linksys/PrivacyGUI/issues/1836) - refactor: USP test console deleted; no view or model imports a service, with no allowlist
+
+[#1833](https://github.com/linksys/PrivacyGUI/issues/1833) - refactor: generated codegen types only in services, with a guard test
+
+[#1837](https://github.com/linksys/PrivacyGUI/issues/1837) - refactor: package widgets: the data layer split into a service, a cache and a live notifier
+
+[#1311](https://github.com/linksys/PrivacyGUI/issues/1311) - refactor: dashboard widget specs split by reason to change
+
+[#1324](https://github.com/linksys/PrivacyGUI/issues/1324) - refactor: Statistics legends use the kit's chart legend
+
+</details>
+
+### Dependencies
+
+| Package | Version | Previous |
+|---|---|---|
+| Flutter SDK | 3.47.2 | 3.47.2 |
+| ui_kit_library / generative_ui | v3.6.10 | v3.5.0 |
+| sliver_dashboard | ^2.7.0 | ^2.7.0 |
+| usp-codegen | 0.19.0 | 0.19.0 |
+| usp-client (WASM) | 0.16.0 | 0.13.0 |
+
+---
+
 <a id="v2.7.3"></a>
+
+<details>
+<summary><b>2.7.3</b> — 2026/10/30 · build 572</summary>
 
 ## 2.7.3
 
@@ -204,6 +335,8 @@ All of `lib/generated/` is regenerated by usp-codegen 0.19.0 from `usp_framework
 definition (PPTP / L2TP's tunnel interface) is taken from `usp_framework#105` before it merges; see
 [#1746](https://github.com/linksys/PrivacyGUI/issues/1746) for the per-file
 breakdown and the recheck.
+
+</details>
 
 ---
 

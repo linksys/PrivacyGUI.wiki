@@ -17,6 +17,7 @@ requires from the firmware* table says which individual parts are hard and which
 
 | Version | Date | UI Build | Firmware | Full notes |
 |---|---|---|---|---|
+| **[2.7.5](#v2.7.5)** | 2026/12/14 | [584](http://fw-qa-internal.lswf.net/private-gui-olympus/584/linksysnow.tgz) | FL-WRT 2.0 (`2.0.4.26112201`+; FLWRT 2.0.6 bundles it) | [#2106](https://github.com/linksys/PrivacyGUI/issues/2106) |
 | **[2.7.4](#v2.7.4)** | 2026/11/24 | [582](http://fw-qa-internal.lswf.net/private-gui-olympus/582/linksysnow.tgz) | FL-WRT 2.0 (`2.0.4.26112201`+) | [#1917](https://github.com/linksys/PrivacyGUI/issues/1917) |
 | **[2.7.3](#v2.7.3)** | 2026/10/30 | [572](http://fw-qa-internal.lswf.net/private-gui-olympus/572/linksysnow.tgz) | FL-WRT 2.0 (`2.0.3.x`) | [#1746](https://github.com/linksys/PrivacyGUI/issues/1746) |
 | **[2.7.2](#v2.7.2)** | 2026/10/06 | [565](http://fw-qa-internal.lswf.net/private-gui-olympus/565/linksysnow.tgz) · [566](http://fw-qa-internal.lswf.net/private-gui-olympus/566/linksysnow.tgz) | FL-WRT 2.0 (`2.0.2.x`) | [#1657](https://github.com/linksys/PrivacyGUI/issues/1657) |
@@ -63,7 +64,136 @@ requires from the firmware* table says which individual parts are hard and which
 
 ---
 
+<a id="v2.7.5"></a>
+
+## 2.7.5
+
+### 2026/12/14
+
+**Build Number:** [584](http://fw-qa-internal.lswf.net/private-gui-olympus/584/linksysnow.tgz) (`2.7.5.700584`; brotli pre-compressed only)
+**Tag:** `release-2.7.5` (`3ced5eb1`)
+**Testing FW Image:** FLWRT 2.0.6 bundles build 584 (linksys/feed_premium#99). The release bench ran on `2.0.5.26120404`.
+**Release ticket:** [#2106](https://github.com/linksys/PrivacyGUI/issues/2106): full statistics, test report, bench results, firmware-support list and USP definition changes
+**Milestone:** [2.7.5](https://github.com/linksys/PrivacyGUI/milestone/27): 42 issues. Those with 2.7.5 code are listed below; #2049 is QA's to verify, and #2011 was measured and fixed on the firmware side.
+
+### What this version requires from the firmware
+
+Everything 2.7.4 required still applies. New in 2.7.5:
+
+| Feature | Requires | If the firmware does not serve it |
+|---|---|---|
+| Node lights: blink, Night Mode, the PnP Night Mode step | `Device.LEDs.LED.{i}` (first in 2.0.5-RC2, `2.0.5.26112922`) | **Graceful.** No light controls, no PnP step, no error. On images before `2.0.5.26121018` a router that has just been set up has no `Device.LEDs` until its first reboot. |
+| Channel Finder | DataElements `Radio.*.ScanResult.*` and the channel scan Operate | Not gated. Under MLO a scan returns no new results before the fix of LinksysWRT#715. |
+| Router temperature on the Device Information card | `Device.DeviceInfo.TemperatureStatus.TemperatureSensor.*` (the `cpu-top-thermal` row) | **Graceful.** No temperature shown. |
+| Data used per device | `Device.Hosts.Host.*.WANStats.*` | Not gated. |
+| An offline extender on Topology | `Device.Hosts.Host.*.X_LINKSYS_IsMeshNode` | Not gated. |
+| Add nodes: scan, then pick | `Device.X_LINKSYS_BLEOnboarding.` (Scan, Start with `MACAddresses`, Stop) | Not gated. |
+| Clearing a DHCP reservation name | linksys/feed_usp#101 | The router keeps the old name. |
+| The router's own guest-SSID refusal | linksys/feed_usp#104 | The app's check before Save still refuses a clash it can see. |
+
+<details>
+<summary><b>All 2.7.5 issues</b>: features, fixes and internals</summary>
+
+### New Features
+
+[#1899](https://github.com/linksys/PrivacyGUI/issues/1899) - feat: Node lights: blink a node's light from its detail page
+
+[#1900](https://github.com/linksys/PrivacyGUI/issues/1900) - feat: Node lights: Night Mode on the router, with custom hours
+
+[#1901](https://github.com/linksys/PrivacyGUI/issues/1901) - feat: PnP: a Night Mode step, written before the Wi-Fi
+
+[#2012](https://github.com/linksys/PrivacyGUI/issues/2012) - feat: Add nodes: Topology scans first, then adds only the nodes the user picks
+
+[#2017](https://github.com/linksys/PrivacyGUI/issues/2017) - feat: Add nodes: entries on the Menu page and for a router-only network, none while the router updates
+
+[#2022](https://github.com/linksys/PrivacyGUI/issues/2022) - feat: Add nodes: the 2.0 light guide, readable without colour
+
+[#2067](https://github.com/linksys/PrivacyGUI/issues/2067) - feat: Add nodes: centred phases, a card per node to pick, and waiting motion
+
+[#2077](https://github.com/linksys/PrivacyGUI/issues/2077) - feat: Add nodes: one word per stage, and no firmware state names on the screen
+
+[#2075](https://github.com/linksys/PrivacyGUI/issues/2075) - feat: Add nodes: which node is being added, and which one is waiting to come online
+
+[#1778](https://github.com/linksys/PrivacyGUI/issues/1778) - feat: Channel Finder: how busy each Wi-Fi channel is, from a page, a dashboard card, diagnostics and WiFi Advanced
+
+[#1926](https://github.com/linksys/PrivacyGUI/issues/1926) - feat: Dashboard: the router's CPU temperature on the Device Information card, in °C or °F
+
+[#1927](https://github.com/linksys/PrivacyGUI/issues/1927) - feat: Device Details: data used per device since the router started
+
+[#1443](https://github.com/linksys/PrivacyGUI/issues/1443) - feat: Topology: an offline extender on FL-WRT 2.0
+
+[#2058](https://github.com/linksys/PrivacyGUI/issues/2058) - feat: Wi-Fi Settings: a guest SSID equal to a main SSID is refused, as on LinksysWRT 1.0
+
+[#1577](https://github.com/linksys/PrivacyGUI/issues/1577) - feat: Remote Assistance: the SSE heartbeat watchdog is on
+
+### Bug Fixes
+
+[#2096](https://github.com/linksys/PrivacyGUI/issues/2096) - fix: Instant Safety uses OpenDNS FamilyShield, not the standard OpenDNS servers
+
+[#2060](https://github.com/linksys/PrivacyGUI/issues/2060) - fix: DHCP reservations: clearing a reservation name clears it on the router
+
+[#1973](https://github.com/linksys/PrivacyGUI/issues/1973) - fix: Wi-Fi Advanced: the DFS switch reads and writes the 5 GHz radios only
+
+[#1840](https://github.com/linksys/PrivacyGUI/issues/1840) - fix: Devices: a rename finds the device's Hosts rows by MAC
+
+[#1839](https://github.com/linksys/PrivacyGUI/issues/1839) - fix: Devices: an extender's backhaul station is not listed as a client
+
+[#1989](https://github.com/linksys/PrivacyGUI/issues/1989) - fix: Firmware: the OTA page no longer offers the version already running
+
+[#1991](https://github.com/linksys/PrivacyGUI/issues/1991) - fix: Firewall: a save the router applied only in part reads the router back
+
+[#2007](https://github.com/linksys/PrivacyGUI/issues/2007) - fix: Administration: a Factory Reset the router does not answer shows the reset screen
+
+[#2009](https://github.com/linksys/PrivacyGUI/issues/2009) - fix: Internet Settings: after a WAN save the page shows the MTU written
+
+[#1895](https://github.com/linksys/PrivacyGUI/issues/1895) - fix: Package widgets: every `cgi_call` is sent, and the local-URL check refuses `..` and other hosts
+
+[#2071](https://github.com/linksys/PrivacyGUI/issues/2071) - fix: Add nodes: every way out of a running session asks the same question
+
+[#2072](https://github.com/linksys/PrivacyGUI/issues/2072) - fix: Add nodes: the app knows its own session after a reload
+
+[#2103](https://github.com/linksys/PrivacyGUI/issues/2103) - fix: MAC Filtering: the Add device dialog says the device will be blocked
+
+[#2104](https://github.com/linksys/PrivacyGUI/issues/2104) - fix: Statistics and Network Diagnostics name a device the way Devices does
+
+[#2049](https://github.com/linksys/PrivacyGUI/issues/2049) - fix: Remote Assistance: the USP v2 defects found in Guardian QA
+
+[#1666](https://github.com/linksys/PrivacyGUI/issues/1666) - fix: Session: one gate decides what a 401 does, so the two checks that never fired now do
+
+[#1887](https://github.com/linksys/PrivacyGUI/issues/1887) - fix: SSE: one holder's cleanup no longer cancels another's subscription
+
+### Under the Hood
+
+[#1898](https://github.com/linksys/PrivacyGUI/issues/1898) - feat: `Device.LEDs` definition and the shared LED read layer
+
+[#1995](https://github.com/linksys/PrivacyGUI/issues/1995) / [#1996](https://github.com/linksys/PrivacyGUI/issues/1996) / [#1997](https://github.com/linksys/PrivacyGUI/issues/1997) - refactor: Firmware: one install module and one notifier run for OTA and a local file
+
+[#1831](https://github.com/linksys/PrivacyGUI/issues/1831) - refactor: Timeouts reach providers as `ServiceError`
+
+[#1832](https://github.com/linksys/PrivacyGUI/issues/1832) - docs: Every citation in the rule docs is checked by a test, and the constitution says what enforces each Article
+
+[#1870](https://github.com/linksys/PrivacyGUI/issues/1870) - test: Goldens type into dialog fields by identifier
+
+[#2033](https://github.com/linksys/PrivacyGUI/issues/2033) - chore: CI runs the layout gate and unit tests as matrices behind the required names
+
+</details>
+
+### Dependencies
+
+| Package | Version | Previous |
+|---|---|---|
+| Flutter SDK | 3.47.2 | 3.47.2 |
+| ui_kit_library / generative_ui | v3.6.10 | v3.6.10 |
+| sliver_dashboard | ^2.7.0 | ^2.7.0 |
+| usp-codegen | 0.19.0 | 0.19.0 |
+| usp-client (WASM) | 0.17.0 | 0.16.0 |
+
+---
+
 <a id="v2.7.4"></a>
+
+<details>
+<summary><b>2.7.4</b> — 2026/11/24 · build 582</summary>
 
 ## 2.7.4
 
@@ -187,6 +317,8 @@ Everything 2.7.3 required still applies. **The testing image must be `2.0.4.2611
 | sliver_dashboard | ^2.7.0 | ^2.7.0 |
 | usp-codegen | 0.19.0 | 0.19.0 |
 | usp-client (WASM) | 0.16.0 | 0.13.0 |
+
+</details>
 
 ---
 

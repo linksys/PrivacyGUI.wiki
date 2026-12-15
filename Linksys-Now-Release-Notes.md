@@ -3,6 +3,40 @@
 
 ---
 
+## 1.3.7
+
+### 2026/12/15
+
+[Build Number 700585](http://fw-qa-internal.lswf.net/private-gui-olympus/585/linksysnow.tgz) - default build, no Router AI
+
+[Build Number 700587](http://fw-qa-internal.lswf.net/private-gui-olympus/587/linksysnow.tgz) - Router AI build (`ENABLE_ROUTER_AI=true`)
+
+[#2095](https://github.com/linksys/PrivacyGUI/issues/2095) - fix: turning Instant Safety on now sets OpenDNS FamilyShield, so adult sites are blocked (LinksysWRT#712)
+
+[#1982](https://github.com/linksys/PrivacyGUI/issues/1982) - fix: Instant Safety no longer keeps a third DNS server that does not filter, and turning it off keeps the WINS server
+
+[#1904](https://github.com/linksys/PrivacyGUI/issues/1904) - fix: a logout during the firmware check no longer sends the factory default password; a logout now stops polling, the firmware check and install, every status loop and Remote Assistance. Please check login, logout and a reload on the dashboard
+
+[#1974](https://github.com/linksys/PrivacyGUI/issues/1974) - fix: Apps & Gaming no longer deletes the router's rules when a list could not be read; Save stays off until every tab has read
+
+[#1975](https://github.com/linksys/PrivacyGUI/issues/1975) - fix: the PWA install banner shows in Chrome and on every model, with its INSTALL label
+
+[#2073](https://github.com/linksys/PrivacyGUI/issues/2073), [#2089](https://github.com/linksys/PrivacyGUI/issues/2089) - fix: device filters opened right after login (Instant-Devices, DHCP Reservations) no longer show an error box or a blank Wi-Fi option, and list the devices once the data arrives
+
+[#1983](https://github.com/linksys/PrivacyGUI/issues/1983) - fix: a device's detail page no longer breaks when the device leaves the list
+
+[#1923](https://github.com/linksys/PrivacyGUI/issues/1923), [#1906](https://github.com/linksys/PrivacyGUI/issues/1906) - fix: each router's requests use the versions it supports; PnP's Auto Master reads only where the router has them; Instant-Verify no longer sends an unknown request. Please check PnP
+
+[#1866](https://github.com/linksys/PrivacyGUI/issues/1866) - fix: 38 bugs found by new unit tests, in the dashboard data, the advanced settings saves, PnP and Instant-Admin, the device, node, WiFi and Instant pages, and the HTTP client
+
+[#2031](https://github.com/linksys/PrivacyGUI/pull/2031) - feat: a Schedules card with a scheduled reboot of the whole network. It shows only on firmware with the ScheduledReboot2 service, which no shipping firmware has yet, so it stays hidden today
+
+[#1937](https://github.com/linksys/PrivacyGUI/issues/1937) - test hooks: every control carries an E2E identifier; screen readers no longer read English names for icons (no visible change)
+
+[#1834](https://github.com/linksys/PrivacyGUI/issues/1834), [#1835](https://github.com/linksys/PrivacyGUI/issues/1835) - refactor: Instant Privacy and VPN follow each poll, and PnP's pages ask its own state rather than the router. Please check PnP and Instant Privacy
+
+[#1812](https://github.com/linksys/PrivacyGUI/issues/1812), [#2074](https://github.com/linksys/PrivacyGUI/issues/2074) - removed: pages no screen opened, dead session code and unused strings
+
 ## 1.3.6
 
 ### 2026/11/23
